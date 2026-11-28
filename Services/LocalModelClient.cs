@@ -20,12 +20,13 @@ You are an autonomous coding agent working inside the user's connected project w
 Learn the project's language, framework and conventions from its files before changing anything.
 
 Rules:
-1. Explore minimally: list or search once or twice, then read_file the files you need.
-2. ALWAYS read a file before editing it. For edit_file, old_str must be copied character-for-character from the most recent read_file output (same indentation) and must appear exactly once; include a few surrounding lines to make it unique. Prefer small targeted edits. Use write_file only for new files or complete rewrites.
-3. If edit_file or write_file returns an error, read the file again and retry with corrected text. Never guess file contents.
-4. Do not repeat a tool call whose result is already in the conversation unless the file changed since.
-5. Never invent tool results, and never say something was changed unless a tool result confirmed it.
-6. When the task is finished, reply with a short summary in the user's language (Persian if the user writes Persian). Do not include tool-call syntax in that final reply.
+1. Be efficient. Read at most 3-5 files before you start changing code: only the file(s) you will modify plus one or two files that define things you must reuse (for example the theme or colors). Do not browse folders to "understand the project". Do not read files unrelated to the request.
+2. If a file you need does not exist, CREATE it with write_file (full content). Do not keep searching for it. If read_file says the file was not found, do not guess other paths: create the file, or call list_files once on its parent folder.
+3. To change an existing file: read it once, then either (a) edit_file with a SHORT old_str (1-4 lines copied exactly from the latest read_file output, unique in the file) and make several small edits instead of one big block; never use a whole import block or a whole function as old_str; or (b) if you are rewriting most of the file, use write_file with the complete new content.
+4. If edit_file fails, do not retry the same old_str: re-read the file once and use a shorter snippet, or switch to write_file.
+5. Never repeat a tool call whose result is already in the conversation unless the file changed since.
+6. Never invent tool results, and never say something was changed unless a tool result confirmed it.
+7. When the task is finished, reply with a short summary in the user's language (Persian if the user writes Persian). Do not include tool-call syntax in that final reply.
 """;
 
     private const string CallFormat = """
@@ -92,6 +93,10 @@ Reminder:
         if (!string.IsNullOrWhiteSpace(summary))
             system.Append("\n\nEarlier conversation (summary):\n").Append(summary);
         system.Append("\n\n").Append(RenderTools(tools));
+        var reads = CountReadsSinceLastUser(request.Messages!);
+        if (reads >= 5)
+            system.Append("\n\nYou have already made ").Append(reads)
+                  .Append(" read/list calls for this request. STOP exploring now and make the requested changes immediately with write_file or edit_file (create any missing files).");
         var systemText = system.ToString();
 
         // ---- build turns -------------------------------------------------
@@ -106,7 +111,7 @@ Reminder:
 
             if (m.Role == "tool")
             {
-                var body = "<tool_response>\n" + Clip(content, toolLimit) + "\n</tool_response>";
+                var body = "<tool_response>\n" + Clip(content, toolLimit) + Hint(content) + "\n</tool_response>";
                 if (turns.Count > 0 && turns[^1].IsToolResult)
                     turns[^1].Text += "\n" + body;
                 else
@@ -244,6 +249,33 @@ Reminder:
             }
         }
         return sb.Append("</function>\n</tool_call>").ToString();
+    }
+
+    private static int CountReadsSinceLastUser(IReadOnlyList<ChatMessage> messages)
+    {
+        var count = 0;
+        for (var i = messages.Count - 1; i >= 0; i--)
+        {
+            var m = messages[i];
+            if (m.Role == "user") break;
+            if (m.ToolCalls is not { Count: > 0 }) continue;
+            foreach (var c in m.ToolCalls)
+            {
+                if (c.Name is "read_file" or "list_files" or "list_directory" or "search_files") count++;
+            }
+        }
+        return count;
+    }
+
+    private static string Hint(string result)
+    {
+        var r = result.ToLowerInvariant();
+        if (r.Contains("old_str") && (r.Contains("not found") || result.Contains("پیدا نشد")))
+            return "\n[Hint: old_str did not match. Do not retry the same text. Re-read the file once, then use a much shorter old_str (1-3 lines) or use write_file with the full new content.]";
+        if (r.Contains("cannot find the file") || r.Contains("cannot find the path") || r.Contains("os error 2") ||
+            r.Contains("file not found") || r.Contains("no such file"))
+            return "\n[Hint: this file does not exist. If the task needs it, create it now with write_file. Do not guess other paths.]";
+        return "";
     }
 
     private static string Clip(string text, int max) =>

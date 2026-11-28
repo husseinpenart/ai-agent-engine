@@ -1,18 +1,19 @@
 ﻿namespace ai_agent.Services;
 
 /// <summary>
-/// Replaces old_str with new_str in file content the way a coding agent needs:
-///  - ignores CRLF vs LF differences (restores the file's original line endings)
+/// Locates old_str inside a file the way a coding agent needs:
+///  - ignores CRLF vs LF differences
 ///  - refuses ambiguous matches
 ///  - falls back to a line-by-line match that ignores indentation/trailing whitespace
-///  - returns an error message that tells the model what to do next
-/// Port the same logic to the Tauri side if edit_file runs there.
+/// TryLocate returns the EXACT text as it appears in the file, so a plain exact-match editor
+/// (e.g. the Tauri side) succeeds with it.
 /// </summary>
 public static class EditMatcher
 {
-    public static bool TryReplace(string content, string oldStr, string newStr, out string updated, out string error)
+    public static bool TryLocate(string content, string oldStr, out string exactOld, out bool fuzzy, out string error)
     {
-        updated = content;
+        exactOld = "";
+        fuzzy = false;
         error = "";
 
         if (string.IsNullOrEmpty(oldStr))
@@ -21,12 +22,10 @@ public static class EditMatcher
             return false;
         }
 
-        var crlf = content.Contains("\r\n");
+        var eol = content.Contains("\r\n") ? "\r\n" : "\n";
         var text = content.Replace("\r\n", "\n");
         var oldN = oldStr.Replace("\r\n", "\n");
-        var newN = newStr.Replace("\r\n", "\n");
 
-        // 1) exact match
         var first = text.IndexOf(oldN, StringComparison.Ordinal);
         if (first >= 0)
         {
@@ -36,11 +35,10 @@ public static class EditMatcher
                 return false;
             }
 
-            updated = Restore(text[..first] + newN + text[(first + oldN.Length)..], crlf);
+            exactOld = oldN.Replace("\n", eol);
             return true;
         }
 
-        // 2) whitespace-tolerant, line based
         var lines = text.Split('\n');
         var oldLines = oldN.Trim('\n').Split('\n');
         var found = -1;
@@ -61,10 +59,8 @@ public static class EditMatcher
 
         if (count == 1)
         {
-            var result = lines[..found]
-                .Concat(newN.Trim('\n').Split('\n'))
-                .Concat(lines[(found + oldLines.Length)..]);
-            updated = Restore(string.Join('\n', result), crlf);
+            exactOld = string.Join(eol, lines[found..(found + oldLines.Length)]);
+            fuzzy = true;
             return true;
         }
 
@@ -74,5 +70,34 @@ public static class EditMatcher
         return false;
     }
 
-    private static string Restore(string s, bool crlf) => crlf ? s.Replace("\n", "\r\n") : s;
+    public static bool TryReplace(string content, string oldStr, string newStr, out string updated, out string error)
+    {
+        updated = content;
+        if (!TryLocate(content, oldStr, out var exact, out var fuzzy, out error))
+            return false;
+
+        var replacement = ConvertNew(content, oldStr, newStr, fuzzy);
+        var at = content.IndexOf(exact, StringComparison.Ordinal);
+        if (at < 0)
+        {
+            error = "Matched text could not be located (mixed line endings). Use write_file instead.";
+            return false;
+        }
+
+        updated = content[..at] + replacement + content[(at + exact.Length)..];
+        return true;
+    }
+
+    /// <summary>Converts new_str to the file's line endings (and trims stray edge newlines after a fuzzy match).</summary>
+    public static string ConvertNew(string content, string oldStr, string newStr, bool fuzzy)
+    {
+        var eol = content.Contains("\r\n") ? "\r\n" : "\n";
+        var n = newStr.Replace("\r\n", "\n");
+        if (fuzzy)
+        {
+            if (!oldStr.EndsWith('\n')) n = n.TrimEnd('\n');
+            if (!oldStr.StartsWith('\n')) n = n.TrimStart('\n');
+        }
+        return n.Replace("\n", eol);
+    }
 }

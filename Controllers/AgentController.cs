@@ -103,6 +103,8 @@ public sealed partial class AgentController(
             var rawReply = await client.GenerateReplyAsync(request, reports, cancellationToken);
 
             var calls = ToolCallParser.Extract(rawReply, LocalModelClient.ResolveTools(request));
+            var workspaceRoot = WorkspaceToolRunner.ResolveRoot(request.Context);
+            calls = calls.Select(call => ToolCallNormalizer.Normalize(call, workspaceRoot, logger)).ToList();
             var cleanText = ToolCallsBracketRegex().Replace(ToolCallParser.Strip(rawReply), string.Empty).Trim();
 
             logger.LogInformation("Coder inference finished for session {SessionId}: {ToolCount} tool calls, {TextLength} chars",

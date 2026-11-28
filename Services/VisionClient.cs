@@ -77,9 +77,9 @@ public sealed class VisionClient(ModelProcess runtime, IOptions<ModelOptions> op
             sb.AppendLine($"- Image {i + 1}: {imageBytesList[i].Name}");
         }
 
-        var prompt = $"<|im_start|>system\nYou inspect attached images directly and respond accurately in the user's language.<|im_end|>\n" +
-                     $"<|im_start|>user\n{sb}<|im_end|>\n" +
-                     $"<|im_start|>assistant\n";
+        var markers = string.Concat(Enumerable.Repeat("<__media__>\n", imageBytesList.Count));
+        var prompt = "<|im_start|>system\nYou inspect attached images directly and respond accurately in the user's language.<|im_end|>\n" +
+                     $"<|im_start|>user\n{markers}{sb}<|im_end|>\n<|im_start|>assistant\n";
 
         var result = await runtime.InferVisionAsync(
             prompt,

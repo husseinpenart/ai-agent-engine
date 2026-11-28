@@ -191,7 +191,15 @@ public sealed class ModelProcess : IDisposable
 
             var weights = _weights ?? throw new InvalidOperationException("Vision model is not loaded.");
             var parameters = _params ?? throw new InvalidOperationException("Vision parameters are missing.");
-
+            const string marker = "<__media__>";
+            var have = prompt.Split(marker).Length - 1;
+            if (have < imageBytesList.Count)
+            {
+                var missing = string.Concat(Enumerable.Repeat(marker + "\n", imageBytesList.Count - have));
+                const string userTag = "<|im_start|>user\n";
+                var at = prompt.IndexOf(userTag, StringComparison.Ordinal);
+                prompt = at >= 0 ? prompt.Insert(at + userTag.Length, missing) : missing + prompt;
+            }
             using var context = weights.CreateContext(parameters);
 
             var mtmdParams = MtmdContextParams.Default();
