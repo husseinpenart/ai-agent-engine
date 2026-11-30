@@ -16,6 +16,7 @@ public sealed record ModelReply(string Text, List<ParsedToolInvocation> Calls, b
 public sealed class LocalModelClient(
     IHttpClientFactory httpFactory,
     LlamaServerManager servers,
+    VisionReportCache visionCache,
     ConversationContext contextManager,
     IOptions<ModelOptions> options,
     ILogger<LocalModelClient> logger)
@@ -29,13 +30,15 @@ You are an autonomous coding agent working inside the user's connected project w
 Learn the project's language, framework and conventions from its files before changing anything.
 
 Rules:
-1. Be efficient. Read at most 3-5 files before you start changing code: only the file(s) you will modify plus one or two files that define things you must reuse (for example the theme or colors). Do not browse folders to "understand the project". Do not read files unrelated to the request.
-2. If a file you need does not exist, CREATE it with write_file (full content). Do not keep searching for it. If read_file says the file was not found, do not guess other paths: create the file, or call list_files once on its parent folder.
-3. To change an existing file: read it once, then either (a) edit_file with a SHORT old_str (1-4 lines copied exactly from the latest read_file output, unique in the file) and make several small edits instead of one big block; never use a whole import block or a whole function as old_str; or (b) if you are rewriting most of the file, use write_file with the complete new content.
-4. If edit_file fails, do not retry the same old_str: re-read the file once and use a shorter snippet, or switch to write_file.
-5. Never repeat a tool call whose result is already in the conversation unless the file changed since.
-6. Never invent tool results, and never say something was changed unless a tool result confirmed it.
-7. When the task is finished, reply with a short summary in the user's language (Persian if the user writes Persian). Do not include tool-call syntax in that final reply.
+0. Stay on the task. Do exactly what the user asked and nothing else. Do not fix, refactor, rename, reformat or "improve" anything that was not requested, and do not touch other screens, themes, controllers, settings or utilities unless the requested change cannot work without them. Usually only 1-3 files need to change. If a visual analysis of screenshots is provided, it is the specification: implement the UI it describes for the screen the user named and keep that screen's existing logic, data and state management intact.
+1. On the first step of a task, before any tool call, write 2-3 short lines in the user's language: the goal in your own words and the specific files you expect to change. Do not repeat this on later steps.
+2. Be efficient. Read at most 3-5 files before you start changing code: only the file(s) you will modify plus one or two files that define things you must reuse (for example the theme or colors). Do not browse folders to "understand the project".
+3. If a file you need does not exist, CREATE it with write_file (full content). Do not keep searching for it. If read_file says the file was not found, do not guess other paths: create the file, or call list_files once on its parent folder.
+4. Prefer edit_file for existing files, with a SHORT old_str (1-4 lines copied exactly from the latest read_file output, unique in the file); make several small edits instead of one big block and never use a whole import block or function as old_str. Use write_file on an existing file only if you read it in this request and most of it must change; everything you were not asked to change must stay exactly as it was.
+5. If edit_file fails, do not retry the same old_str: re-read the file once and use a shorter snippet, or switch to write_file.
+6. Never repeat a tool call whose result is already in the conversation unless the file changed since.
+7. Never invent tool results, and never say something was changed unless a tool result confirmed it.
+8. When the task is finished, reply with a short summary in the user's language (Persian if the user writes Persian) that lists the files you changed. Do not include tool-call syntax in that final reply.
 """;
 
     // Used only when the frontend does not send its own `tools` list.
@@ -65,6 +68,11 @@ Rules:
         CancellationToken cancellationToken)
     {
         var tools = ResolveTools(request);
+
+        // Later steps of the same task do not carry the images: reuse the analysis remembered for this session.
+        if (visionReports.Count == 0 && visionCache.Get(request.SessionId) is { } rememberedReport)
+            visionReports = [rememberedReport];
+
         var toolsArray = ToOpenAiTools(tools);
 
         var contextJson = request.Context.ValueKind == JsonValueKind.Undefined ? "{}" : request.Context.GetRawText();
@@ -115,7 +123,7 @@ Rules:
             else
             {
                 if (i == lastUser && visionReports.Count > 0)
-                    content += "\n\n[Visual analysis of the attached images]\n" + string.Join("\n\n", visionReports);
+                    content += "\n\n[Visual analysis of the screenshots the user attached. Unless the request says otherwise, image 1 is the CURRENT screen and the last image is the TARGET design]\n" + string.Join("\n\n", visionReports);
                 turns.Add(new Turn { Role = "user", Content = content });
             }
         }

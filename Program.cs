@@ -9,6 +9,7 @@ builder.WebHost.UseUrls(string.IsNullOrWhiteSpace(urls) ? "http://127.0.0.1:5000
 builder.Services.Configure<ModelOptions>(builder.Configuration.GetSection("Model"));
 builder.Services.AddHttpClient("llama", client => client.Timeout = Timeout.InfiniteTimeSpan);
 builder.Services.AddSingleton<LlamaServerManager>();
+builder.Services.AddSingleton<VisionReportCache>();
 builder.Services.AddSingleton<LocalModelClient>();
 builder.Services.AddSingleton<VisionClient>();
 builder.Services.AddSingleton<ConversationContext>();

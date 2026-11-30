@@ -35,6 +35,9 @@ public sealed class ModelOptions
     public int RecentMessages { get; set; } = 24;
     public int ToolResultMaxChars { get; set; } = 12000;
     public float Temperature { get; set; } = 0.2f;
+
+    /// <summary>Max number of different files one request may change (0 = unlimited). The user can say "continue" to allow more.</summary>
+    public int MaxFileChangesPerRequest { get; set; } = 4;
 }
 
 public sealed class InferenceGate

@@ -167,7 +167,7 @@ public sealed class LlamaServerManager(
         }
 
         a.AddRange(["--host", "127.0.0.1", "--port", port.ToString()]);
-        if (!string.IsNullOrWhiteSpace(_s.ExtraServerArgs))
+        if (kind == ServerKind.Coder && !string.IsNullOrWhiteSpace(_s.ExtraServerArgs))
             a.AddRange(_s.ExtraServerArgs.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         return a;
     }

@@ -51,9 +51,14 @@ public sealed class VisionClient(IHttpClientFactory httpFactory, LlamaServerMana
     public async Task<string> AnalyzeAsync(IReadOnlyList<VisionImage> images, string userRequest, CancellationToken cancellationToken)
     {
         var text = new StringBuilder();
-        text.AppendLine("You are a visual inspection and comparison assistant for a software developer.");
+        text.AppendLine("You are a UI analyst helping a software developer restyle a screen.");
         text.AppendLine("Respond in the same language as the user's request (Persian if the user writes in Persian).");
-        text.AppendLine("Examine every attached image. When multiple images are provided, compare them carefully, point out differences, and explain what changes are needed in the user's project (such as Flutter/Dart or the active codebase) without forcing unrelated HTML or templates.");
+        text.AppendLine("Unless the request says otherwise, the FIRST image is the CURRENT screen and the LAST image is the TARGET design.");
+        text.AppendLine("Do this in order:");
+        text.AppendLine("1. Describe the TARGET design precisely: layout and sections from top to bottom, every component (cards, chips, tabs, bottom bar, buttons, search bar, icons, avatars), approximate colors as hex values, corner radius, spacing, typography, and all visible text labels.");
+        text.AppendLine("2. Describe the CURRENT screen briefly in the same way.");
+        text.AppendLine("3. List the concrete changes needed to turn the current screen into the target as a short numbered list. List only visual/UI changes for that one screen; never suggest changes to other screens or to app logic.");
+        text.AppendLine("Be specific and do not invent elements that are not visible.");
         text.AppendLine();
         text.AppendLine($"User request: {userRequest}");
         text.AppendLine($"Attached images ({images.Count}):");
