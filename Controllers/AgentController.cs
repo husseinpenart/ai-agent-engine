@@ -10,7 +10,7 @@ namespace ai_agent.Controllers;
 public sealed partial class AgentController(
     LocalModelClient client,
     VisionClient vision,
-    ModelProcess runtime,
+    LlamaServerManager servers,
     InferenceGate gate,
     ILogger<AgentController> logger) : ControllerBase
 {
@@ -76,23 +76,16 @@ public sealed partial class AgentController(
             {
                 logger.LogInformation("Running vision analysis for session {SessionId}", request.SessionId);
                 await Send(new { type = "status", phase = "vision" }, cancellationToken);
-                try
+                var userText = request.Messages.Last(message => message.Role == "user").Content ?? "";
+                var report = await vision.AnalyzeAsync(request.Images, userText, cancellationToken);
+                reports.Add(report);
+                for (var index = 0; index < request.Images.Count; index++)
                 {
-                    var userText = request.Messages.Last(message => message.Role == "user").Content ?? "";
-                    var report = await vision.AnalyzeAsync(request.Images, userText, cancellationToken);
-                    reports.Add(report);
-                    for (var index = 0; index < request.Images.Count; index++)
-                    {
-                        var image = request.Images[index];
-                        var imageReport = index == 0
-                            ? report
-                            : $"Included in the joint visual analysis for {request.Images[0].Name} (image {index + 1}: {image.Name}).";
-                        await Send(new { type = "vision_report", id = image.Id, report = imageReport }, cancellationToken);
-                    }
-                }
-                finally
-                {
-                    runtime.UnloadVision();
+                    var image = request.Images[index];
+                    var imageReport = index == 0
+                        ? report
+                        : $"Included in the joint visual analysis for {request.Images[0].Name} (image {index + 1}: {image.Name}).";
+                    await Send(new { type = "vision_report", id = image.Id, report = imageReport }, cancellationToken);
                 }
             }
 
@@ -100,12 +93,11 @@ public sealed partial class AgentController(
             await Send(new { type = "status", phase = "inference" }, cancellationToken);
 
             logger.LogInformation("Running coder inference for session {SessionId}", request.SessionId);
-            var rawReply = await client.GenerateReplyAsync(request, reports, cancellationToken);
+            var reply = await client.GenerateReplyAsync(request, reports, cancellationToken);
 
-            var calls = ToolCallParser.Extract(rawReply, LocalModelClient.ResolveTools(request));
             var workspaceRoot = WorkspaceToolRunner.ResolveRoot(request.Context);
-            calls = calls.Select(call => ToolCallNormalizer.Normalize(call, workspaceRoot, logger)).ToList();
-            var cleanText = ToolCallsBracketRegex().Replace(ToolCallParser.Strip(rawReply), string.Empty).Trim();
+            var calls = reply.Calls.Select(call => ToolCallNormalizer.Normalize(call, workspaceRoot, logger)).ToList();
+            var cleanText = ToolCallsBracketRegex().Replace(reply.Text, string.Empty).Trim();
 
             logger.LogInformation("Coder inference finished for session {SessionId}: {ToolCount} tool calls, {TextLength} chars",
                 request.SessionId, calls.Count, cleanText.Length);
@@ -121,7 +113,7 @@ public sealed partial class AgentController(
             {
                 await Send(new { type = "text", delta = cleanText }, cancellationToken);
             }
-            else if (!string.IsNullOrWhiteSpace(rawReply))
+            else if (reply.Truncated)
             {
                 await Send(new { type = "text", delta = "خروجی ابزار در میانه تولید ناقص شد؛ لطفاً یک بار دیگر درخواست را ارسال کن تا تغییر در بخش‌های کوتاه‌تر اعمال شود." }, cancellationToken);
             }
@@ -168,18 +160,8 @@ public sealed partial class AgentController(
 
             if (enteredGate)
             {
-                try
-                {
-                    runtime.ScheduleStop();
-                }
-                catch (Exception exception)
-                {
-                    logger.LogError(exception, "Failed to schedule model unload after request");
-                }
-                finally
-                {
-                    gate.Semaphore.Release();
-                }
+                servers.ScheduleIdleStop();
+                gate.Semaphore.Release();
             }
         }
     }

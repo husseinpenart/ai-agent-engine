@@ -1,10 +1,12 @@
 using System.Text;
+using System.Text.Json.Nodes;
 using ai_agent.Models;
 using Microsoft.Extensions.Options;
 
 namespace ai_agent.Services;
 
-public sealed class VisionClient(ModelProcess runtime, IOptions<ModelOptions> options)
+/// <summary>Sends images to a second llama-server (Qwen3-VL + mmproj) started with start-vision.bat.</summary>
+public sealed class VisionClient(IHttpClientFactory httpFactory, LlamaServerManager servers, IOptions<ModelOptions> options)
 {
     private readonly ModelOptions _settings = options.Value;
 
@@ -46,52 +48,62 @@ public sealed class VisionClient(ModelProcess runtime, IOptions<ModelOptions> op
         };
     }
 
-    public static byte[] ExtractImageBytes(VisionImage image)
-    {
-        var url = image.DataUrl ?? throw new ArgumentException("Image DataUrl is missing.");
-        var commaIndex = url.IndexOf(',');
-        if (commaIndex < 0)
-            throw new FormatException("Invalid image DataUrl format.");
-
-        var base64Part = url[(commaIndex + 1)..];
-        return Convert.FromBase64String(base64Part);
-    }
-
     public async Task<string> AnalyzeAsync(IReadOnlyList<VisionImage> images, string userRequest, CancellationToken cancellationToken)
     {
-        var imageBytesList = new List<(string Name, byte[] Bytes)>(images.Count);
-        foreach (var img in images)
+        var text = new StringBuilder();
+        text.AppendLine("You are a visual inspection and comparison assistant for a software developer.");
+        text.AppendLine("Respond in the same language as the user's request (Persian if the user writes in Persian).");
+        text.AppendLine("Examine every attached image. When multiple images are provided, compare them carefully, point out differences, and explain what changes are needed in the user's project (such as Flutter/Dart or the active codebase) without forcing unrelated HTML or templates.");
+        text.AppendLine();
+        text.AppendLine($"User request: {userRequest}");
+        text.AppendLine($"Attached images ({images.Count}):");
+        for (var i = 0; i < images.Count; i++)
+            text.AppendLine($"- Image {i + 1}: {images[i].Name ?? images[i].Id}");
+
+        var parts = new JsonArray { new JsonObject { ["type"] = "text", ["text"] = text.ToString() } };
+        foreach (var image in images)
         {
-            imageBytesList.Add((img.Name ?? img.Id ?? "image", ExtractImageBytes(img)));
+            parts.Add(new JsonObject
+            {
+                ["type"] = "image_url",
+                ["image_url"] = new JsonObject { ["url"] = image.DataUrl }
+            });
         }
 
-        var sb = new StringBuilder();
-        sb.AppendLine("You are a visual inspection and comparison assistant for a software developer.");
-        sb.AppendLine("Respond in the same language as the user's request (Persian if the user writes in Persian).");
-        sb.AppendLine("Examine every attached image directly. When multiple images are provided, compare them carefully, point out differences, and explain what changes are needed in the user's project (such as Flutter/Dart or the active codebase) without forcing unrelated HTML or templates.");
-        sb.AppendLine();
-        sb.AppendLine($"User request: {userRequest}");
-        sb.AppendLine($"Attached images ({imageBytesList.Count}):");
-        for (var i = 0; i < imageBytesList.Count; i++)
+        var body = new JsonObject
         {
-            sb.AppendLine($"- Image {i + 1}: {imageBytesList[i].Name}");
+            ["model"] = "vision",
+            ["messages"] = new JsonArray
+            {
+                new JsonObject { ["role"] = "system", ["content"] = "You inspect attached images directly and respond accurately in the user's language." },
+                new JsonObject { ["role"] = "user", ["content"] = parts }
+            },
+            ["max_tokens"] = Math.Max(512, _settings.VisionMaxOutputTokens),
+            ["temperature"] = 0.2,
+            ["stream"] = false
+        };
+
+        await servers.EnsureAsync(ServerKind.Vision, cancellationToken);
+        var url = _settings.VisionServerUrl.TrimEnd('/') + "/v1/chat/completions";
+        string raw;
+        try
+        {
+            var http = httpFactory.CreateClient("llama");
+            using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+            using var response = await http.PostAsync(url, content, cancellationToken);
+            raw = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (!response.IsSuccessStatusCode)
+                throw new InvalidOperationException($"Vision server returned {(int)response.StatusCode}: {(raw.Length > 500 ? raw[..500] : raw)}");
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new InvalidOperationException(
+                $"Cannot reach the vision server at {_settings.VisionServerUrl}. Start it with start-vision.bat. ({ex.Message})", ex);
         }
 
-        var markers = string.Concat(Enumerable.Repeat("<__media__>\n", imageBytesList.Count));
-        var prompt = "<|im_start|>system\nYou inspect attached images directly and respond accurately in the user's language.<|im_end|>\n" +
-                     $"<|im_start|>user\n{markers}{sb}<|im_end|>\n<|im_start|>assistant\n";
-
-        var result = await runtime.InferVisionAsync(
-            prompt,
-            imageBytesList.Select(x => x.Bytes).ToList(),
-            Math.Max(512, _settings.VisionMaxOutputTokens),
-            0.2f,
-            ["<|im_end|>", "<|endoftext|>"],
-            cancellationToken);
-
+        var result = JsonNode.Parse(raw)?["choices"]?[0]?["message"]?["content"] is JsonValue v && v.TryGetValue<string>(out var s) ? s : "";
         if (string.IsNullOrWhiteSpace(result))
             throw new InvalidOperationException("Vision model returned an empty response.");
-
-        return result;
+        return result.Trim();
     }
 }

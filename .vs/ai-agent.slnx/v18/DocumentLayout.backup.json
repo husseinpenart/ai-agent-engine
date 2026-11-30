@@ -3,12 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\controllers\\agentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:controllers\\agentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\visionclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\visionclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\localmodelclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\localmodelclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\modeloptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\modeloptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\childprocessjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\childprocessjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\llamaservermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\llamaservermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\start-coder.bat||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:start-coder.bat||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\start-vesion.bat||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:start-vesion.bat||{3B902123-F8A7-4915-9F01-361F908088D0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\editmatcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -19,40 +51,8 @@
       "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\toolcallnormalizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\toolcallvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\toolcallvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\modelprocess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\modelprocess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\visionclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\visionclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\modeloptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\modeloptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\modelprocessjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\modelprocessjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\toolcallparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\toolcallparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\modelprocesslease.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\modelprocesslease.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\inprocessmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\inprocessmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\conversationcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -61,10 +61,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\services\\workspacetoolrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:services\\workspacetoolrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1B0E51AA-3AC3-70F0-BE80-BB5D242052D2}|ai-agent.csproj|c:\\users\\husseinpenart\\desktop\\ai-agent\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -86,108 +82,69 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ToolCallNormalizer.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallNormalizer.cs",
-              "RelativeDocumentMoniker": "Services\\ToolCallNormalizer.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallNormalizer.cs",
-              "RelativeToolTip": "Services\\ToolCallNormalizer.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAgwEcAAAABAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "ChildProcessJob.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ChildProcessJob.cs",
+              "RelativeDocumentMoniker": "Services\\ChildProcessJob.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ChildProcessJob.cs",
+              "RelativeToolTip": "Services\\ChildProcessJob.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA8wE4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T21:55:54.903Z",
+              "WhenOpened": "2026-11-29T20:47:53.06Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "EditMatcher.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\EditMatcher.cs",
-              "RelativeDocumentMoniker": "Services\\EditMatcher.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\EditMatcher.cs",
-              "RelativeToolTip": "Services\\EditMatcher.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAkwGYAAAABAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "LlamaServerManager.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\LlamaServerManager.cs",
+              "RelativeDocumentMoniker": "Services\\LlamaServerManager.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\LlamaServerManager.cs",
+              "RelativeToolTip": "Services\\LlamaServerManager.cs",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAuwB8BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T20:18:27.079Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ToolCallParser.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallParser.cs",
-              "RelativeDocumentMoniker": "Services\\ToolCallParser.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallParser.cs",
-              "RelativeToolTip": "Services\\ToolCallParser.cs",
-              "ViewState": "AgIAAHEAAAAAAAAAAAAYwI8AAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T20:17:25.665Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "InProcessModel.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\InProcessModel.cs",
-              "RelativeDocumentMoniker": "Services\\InProcessModel.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\InProcessModel.cs",
-              "RelativeToolTip": "Services\\InProcessModel.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAIwGQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T20:09:00.168Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "ModelProcessLease.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcessLease.cs",
-              "RelativeDocumentMoniker": "Services\\ModelProcessLease.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcessLease.cs",
-              "RelativeToolTip": "Services\\ModelProcessLease.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAYwFwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T16:59:14.209Z",
+              "WhenOpened": "2026-11-29T20:46:28.109Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "ModelProcessJob.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcessJob.cs",
-              "RelativeDocumentMoniker": "Services\\ModelProcessJob.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcessJob.cs",
-              "RelativeToolTip": "Services\\ModelProcessJob.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAwwEoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T16:59:07.647Z",
+              "Title": "start-vesion.bat",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\start-vesion.bat",
+              "RelativeDocumentMoniker": "start-vesion.bat",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\start-vesion.bat",
+              "RelativeToolTip": "start-vesion.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2026-11-29T20:35:20.252Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ModelProcess.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcess.cs",
-              "RelativeDocumentMoniker": "Services\\ModelProcess.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelProcess.cs",
-              "RelativeToolTip": "Services\\ModelProcess.cs",
-              "ViewState": "AgIAAJwAAAAAAAAAAAArwMkAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T16:59:02.41Z",
+              "DocumentIndex": 8,
+              "Title": "start-coder.bat",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\start-coder.bat",
+              "RelativeDocumentMoniker": "start-coder.bat",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\start-coder.bat",
+              "RelativeToolTip": "start-coder.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2026-11-29T20:34:57.534Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "LocalModelClient.cs",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\LocalModelClient.cs",
               "RelativeDocumentMoniker": "Services\\LocalModelClient.cs",
               "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\LocalModelClient.cs",
               "RelativeToolTip": "Services\\LocalModelClient.cs",
-              "ViewState": "AgIAAP0AAAAAAAAAAAA7wDABAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAEgBAAAAAAAAAAAcwJEBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T16:58:51.115Z",
               "EditorCaption": ""
@@ -202,73 +159,108 @@
               "RelativeToolTip": "Services\\ConversationContext.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAYwEwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T16:58:44.567Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T16:58:44.567Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 5,
               "Title": "ModelOptions.cs",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelOptions.cs",
               "RelativeDocumentMoniker": "Services\\ModelOptions.cs",
               "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ModelOptions.cs",
               "RelativeToolTip": "Services\\ModelOptions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T18:15:45.4Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ToolCallValidator.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallValidator.cs",
-              "RelativeDocumentMoniker": "Services\\ToolCallValidator.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallValidator.cs",
-              "RelativeToolTip": "Services\\ToolCallValidator.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwFUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T16:59:13.694Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "AgentController.cs",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Controllers\\AgentController.cs",
               "RelativeDocumentMoniker": "Controllers\\AgentController.cs",
               "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Controllers\\AgentController.cs",
               "RelativeToolTip": "Controllers\\AgentController.cs",
-              "ViewState": "AgIAALQAAAAAAAAAAAAkwOYAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAcwNQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T17:03:12.538Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
+              "Title": "ToolCallNormalizer.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallNormalizer.cs",
+              "RelativeDocumentMoniker": "Services\\ToolCallNormalizer.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallNormalizer.cs",
+              "RelativeToolTip": "Services\\ToolCallNormalizer.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwEcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T21:55:54.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
               "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\appsettings.json",
               "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-11-25T16:58:20.548Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "VisionClient.cs",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\VisionClient.cs",
               "RelativeDocumentMoniker": "Services\\VisionClient.cs",
               "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\VisionClient.cs",
               "RelativeToolTip": "Services\\VisionClient.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAADwv2AAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAADIAAAAAAAAAAAAcwGwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T17:02:59.264Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAcwGsAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T18:15:55.561Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ToolCallParser.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallParser.cs",
+              "RelativeDocumentMoniker": "Services\\ToolCallParser.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\ToolCallParser.cs",
+              "RelativeToolTip": "Services\\ToolCallParser.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAYwI8AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T20:17:25.665Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EditMatcher.cs",
+              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\EditMatcher.cs",
+              "RelativeDocumentMoniker": "Services\\EditMatcher.cs",
+              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Services\\EditMatcher.cs",
+              "RelativeToolTip": "Services\\EditMatcher.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAkwGYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T20:18:27.079Z"
             },
             {
               "$type": "Document",
@@ -280,25 +272,11 @@
               "RelativeToolTip": "Services\\WorkspaceToolRunner.cs",
               "ViewState": "AgIAAD8CAAAAAAAAAAAuwH4CAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T12:41:36.862Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T12:41:36.862Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 15,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAkwGoAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T18:15:55.561Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
               "Title": "Dockerfile",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Dockerfile",
               "RelativeDocumentMoniker": "Dockerfile",
@@ -306,12 +284,11 @@
               "RelativeToolTip": "Dockerfile",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-28T20:08:21.364Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-28T20:08:21.364Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 17,
               "Title": "Modelfile",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Modelfile",
               "RelativeDocumentMoniker": "Modelfile",
@@ -323,7 +300,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 16,
               "Title": "ChatRequest.cs",
               "DocumentMoniker": "C:\\Users\\Husseinpenart\\Desktop\\ai-agent\\Models\\ChatRequest.cs",
               "RelativeDocumentMoniker": "Models\\ChatRequest.cs",

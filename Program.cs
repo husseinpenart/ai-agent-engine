@@ -4,20 +4,14 @@ using Microsoft.Extensions.FileProviders;
 var builder = WebApplication.CreateBuilder(args);
 
 var urls = builder.Configuration["Urls"];
-if (!string.IsNullOrWhiteSpace(urls))
-{
-    builder.WebHost.UseUrls(urls);
-}
-else
-{
-    builder.WebHost.UseUrls("http://127.0.0.1:5000");
-}
+builder.WebHost.UseUrls(string.IsNullOrWhiteSpace(urls) ? "http://127.0.0.1:5000" : urls);
 
 builder.Services.Configure<ModelOptions>(builder.Configuration.GetSection("Model"));
+builder.Services.AddHttpClient("llama", client => client.Timeout = Timeout.InfiniteTimeSpan);
+builder.Services.AddSingleton<LlamaServerManager>();
 builder.Services.AddSingleton<LocalModelClient>();
 builder.Services.AddSingleton<VisionClient>();
 builder.Services.AddSingleton<ConversationContext>();
-builder.Services.AddSingleton<ModelProcess>();
 builder.Services.AddSingleton<InferenceGate>();
 builder.Services.AddSingleton<WorkspaceToolRunner>();
 builder.Services.AddControllers();
@@ -30,18 +24,25 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
 
 var app = builder.Build();
 
-var modelRuntime = app.Services.GetRequiredService<ModelProcess>();
-app.Lifetime.ApplicationStopping.Register(() =>
+var servers = app.Services.GetRequiredService<LlamaServerManager>();
+app.Lifetime.ApplicationStopping.Register(servers.Dispose);
+
+var modelOptions = builder.Configuration.GetSection("Model").Get<ModelOptions>() ?? new ModelOptions();
+if (modelOptions.ManageServers && modelOptions.PreloadCoder)
 {
-    try
+    app.Lifetime.ApplicationStarted.Register(() => _ = Task.Run(async () =>
     {
-        modelRuntime.Dispose();
-    }
-    catch (Exception exception)
-    {
-        app.Logger.LogError(exception, "Failed to stop the model during application shutdown");
-    }
-});
+        try
+        {
+            await servers.EnsureAsync(ServerKind.Coder, CancellationToken.None);
+            servers.ScheduleIdleStop();
+        }
+        catch (Exception exception)
+        {
+            app.Logger.LogError(exception, "Could not preload the coder model");
+        }
+    }));
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -104,4 +105,4 @@ if (!string.IsNullOrWhiteSpace(previewDirectory))
 }
 
 app.MapControllers();
-app.Run();  
+app.Run();

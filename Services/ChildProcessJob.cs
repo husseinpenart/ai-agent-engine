@@ -1,21 +1,25 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
 namespace ai_agent.Services;
 
-internal sealed class ModelProcessJob : IDisposable
+/// <summary>
+/// Windows job object with KILL_ON_JOB_CLOSE: the child process (llama-server) dies automatically when this
+/// backend exits or is stopped from Visual Studio, so no 17 GB zombie process stays in RAM.
+/// </summary>
+internal sealed class ChildProcessJob : IDisposable
 {
     private readonly SafeFileHandle handle;
 
-    private ModelProcessJob(SafeFileHandle handle) => this.handle = handle;
+    private ChildProcessJob(SafeFileHandle handle) => this.handle = handle;
 
-    public static ModelProcessJob? Attach(Process process)
+    public static ChildProcessJob? Attach(Process process)
     {
         if (!OperatingSystem.IsWindows()) return null;
         var handle = CreateJobObject(IntPtr.Zero, null);
-        if (handle.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not create model process job");
+        if (handle.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not create process job");
         try
         {
             var limits = new ExtendedLimitInformation
@@ -23,10 +27,10 @@ internal sealed class ModelProcessJob : IDisposable
                 BasicLimitInformation = new BasicLimitInformation { LimitFlags = 0x2000 }
             };
             if (!SetInformationJobObject(handle, 9, ref limits, (uint)Marshal.SizeOf<ExtendedLimitInformation>()))
-                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not configure model process job");
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not configure process job");
             if (!AssignProcessToJobObject(handle, process.Handle))
-                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not attach model process to job");
-            return new ModelProcessJob(handle);
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not attach process to job");
+            return new ChildProcessJob(handle);
         }
         catch
         {
